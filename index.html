@@ -1,0 +1,1527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#5c161e" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>OCTOPUS - Retro Wide Screen Handheld (OC-22)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Chakra+Petch:wght@600;700&display=swap');
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      background: radial-gradient(circle at center, #2b1d1e 0%, #110b0c 100%);
+      font-family: 'Chakra Petch', sans-serif;
+    }
+
+    /* Outer Maroon Plastic Casing */
+    .casing-maroon {
+      background: linear-gradient(145deg, #741c26 0%, #56121a 55%, #3d0b11 100%);
+      box-shadow:
+        inset 0 3px 6px rgba(255, 255, 255, 0.22),
+        inset 0 -6px 12px rgba(0, 0, 0, 0.6),
+        0 20px 45px rgba(0, 0, 0, 0.85);
+      border: 3px solid #2e070b;
+    }
+
+    /* Brushed Gold Metallic Faceplate */
+    .faceplate-gold {
+      background:
+        repeating-linear-gradient(
+          90deg,
+          rgba(255, 255, 255, 0.035) 0px,
+          rgba(255, 255, 255, 0.035) 1px,
+          transparent 1px,
+          transparent 3px
+        ),
+        linear-gradient(160deg, #ebd197 0%, #cfb06c 38%, #dfc383 68%, #b3924e 100%);
+      box-shadow:
+        inset 0 2px 3px rgba(255, 250, 230, 0.8),
+        inset 0 -3px 5px rgba(70, 50, 15, 0.6),
+        0 3px 10px rgba(0, 0, 0, 0.5);
+      border: 2px solid #8c6d32;
+    }
+
+    /* Inner Screen Bezel */
+    .screen-bezel {
+      background: linear-gradient(180deg, #2d2620 0%, #463c33 100%);
+      box-shadow:
+        inset 0 4px 10px rgba(0, 0, 0, 0.85),
+        0 1px 2px rgba(255, 255, 255, 0.5);
+      border: 3px solid #6b1a23;
+    }
+
+    /* Olive-Grey Vintage Reflective LCD Glass */
+    .lcd-surface {
+      background: radial-gradient(ellipse at 50% 45%, #b8c69e 0%, #a5b58a 68%, #91a276 100%);
+      box-shadow:
+        inset 0 6px 16px rgba(0, 0, 0, 0.36),
+        inset 0 -2px 6px rgba(255, 255, 255, 0.25);
+      position: relative;
+    }
+
+    /* Subtle LCD Polarizer Grain */
+    .lcd-surface::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image: radial-gradient(rgba(0, 0, 0, 0.035) 1px, transparent 0);
+      background-size: 3px 3px;
+      opacity: 0.65;
+    }
+
+    /* Permanent Solid LCD Ink (Main Static Octopus Head, Mantle & Static Arms) */
+    .lcd-ink-static {
+      fill: #1c2218;
+      fill-rule: evenodd;
+      filter: drop-shadow(1.2px 1.8px 0.5px rgba(12, 20, 8, 0.26));
+    }
+
+    /* Switchable Liquid Crystal Segments (Ghost ~8.5% -> Active 95%) */
+    .seg {
+      fill: #1c2218;
+      fill-rule: evenodd;
+      opacity: 0.085;
+      transition: opacity 42ms ease-out;
+      filter: drop-shadow(1px 1.5px 0px rgba(15, 24, 10, 0.1));
+    }
+
+    .seg.on {
+      opacity: 0.95;
+      transition: opacity 8ms linear;
+      filter: drop-shadow(1.2px 1.9px 0.5px rgba(12, 20, 8, 0.28));
+    }
+
+    .seg-stroke {
+      fill: none;
+      stroke: #1c2218;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* Subtle Vintage OC-22 Glass Silk-Screen Accents (Kept Clean for High Contrast) */
+    .silk-wave {
+      fill: none;
+      stroke: #2c6280;
+      opacity: 0.52;
+    }
+    .silk-boat-fill {
+      fill: #8d4927;
+      opacity: 0.34;
+    }
+    .silk-boat-stroke {
+      fill: none;
+      stroke: #5c2d16;
+      opacity: 0.58;
+    }
+    .silk-reef-fill {
+      fill: #4c5e43;
+      opacity: 0.22;
+    }
+    .silk-reef-stroke {
+      fill: none;
+      stroke: #384930;
+      opacity: 0.48;
+    }
+    .silk-gold-fill {
+      fill: #c6921e;
+      opacity: 0.46;
+    }
+    .lcd-label {
+      fill: #1c2218;
+      font-family: 'Chakra Petch', sans-serif;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+
+    /* Big Crimson Control Buttons */
+    .btn-action {
+      background: radial-gradient(circle at 35% 28%, #ef3340 0%, #c41622 60%, #8a0c15 100%);
+      box-shadow:
+        0 6px 0 #4d060b,
+        0 9px 14px rgba(0, 0, 0, 0.55),
+        inset 0 2px 4px rgba(255, 180, 180, 0.65);
+      border: 2px solid #59070d;
+      transition: transform 35ms ease, box-shadow 35ms ease;
+    }
+    .btn-action:active,
+    .btn-action.pressed {
+      transform: translateY(4px);
+      box-shadow:
+        0 2px 0 #4d060b,
+        0 3px 6px rgba(0, 0, 0, 0.5),
+        inset 0 2px 5px rgba(0, 0, 0, 0.4);
+    }
+
+    /* Rubber Gray Oval System Buttons */
+    .btn-sys {
+      background: linear-gradient(180deg, #d8d3c8 0%, #9e988c 100%);
+      box-shadow:
+        0 3px 0 #4a463f,
+        0 4px 6px rgba(0, 0, 0, 0.45),
+        inset 0 1px 2px rgba(255, 255, 255, 0.85);
+      border: 1.5px solid #57524a;
+      transition: transform 35ms ease, box-shadow 35ms ease;
+    }
+    .btn-sys:active {
+      transform: translateY(2px);
+      box-shadow:
+        0 1px 0 #4a463f,
+        0 2px 3px rgba(0, 0, 0, 0.4);
+    }
+
+    /* Recessed Button Well */
+    .btn-well {
+      background: linear-gradient(180deg, #9c7f44 0%, #dfc588 100%);
+      box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Adaptive Layout for Portrait vs Landscape Mobile */
+    @media (orientation: landscape) {
+      .console-shell {
+        flex-direction: row !important;
+        width: 98vw;
+        max-width: 960px;
+        height: 94dvh;
+        padding: 10px 16px !important;
+      }
+      .portrait-controls {
+        display: none !important;
+      }
+      .landscape-side {
+        display: flex !important;
+      }
+    }
+
+    @media (orientation: portrait) {
+      .console-shell {
+        flex-direction: column !important;
+        width: 96vw;
+        max-width: 480px;
+        height: 96dvh;
+      }
+      .portrait-controls {
+        display: flex !important;
+      }
+      .landscape-side {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="flex items-center justify-center">
+
+  <!-- Main Handheld Console Unit -->
+  <main class="console-shell casing-maroon rounded-[28px] p-3 sm:p-4 flex items-center justify-between gap-3 relative select-none">
+
+    <!-- LEFT THUMB WING (Landscape Mode) -->
+    <div class="landscape-side hidden flex-col items-center justify-between h-full w-28 py-2 shrink-0">
+      <div class="text-center">
+        <div class="text-[10px] tracking-widest font-bold text-amber-200/80 uppercase">Wide Screen</div>
+        <button id="btnFullLand" title="Fullscreen" class="mt-2 px-2.5 py-1 rounded bg-black/30 text-amber-200/90 text-[10px] font-bold border border-amber-300/30 active:scale-95">
+          FULLSCREEN
+        </button>
+      </div>
+
+      <!-- Left Big Thumb Button (Landscape) -->
+      <div class="flex flex-col items-center gap-1.5">
+        <div class="btn-well p-2.5 rounded-full">
+          <button id="btnLeftLand" aria-label="Move Left" class="btn-action w-20 h-20 rounded-full flex items-center justify-center text-white">
+            <svg class="w-10 h-10 drop-shadow" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M15.41 16.59L10.83 12l4.58-4.59L14 6l-6 6 6 6 1.41-1.41z"/>
+            </svg>
+          </button>
+        </div>
+        <span class="text-[11px] font-extrabold tracking-widest text-amber-200/90">LEFT</span>
+      </div>
+
+      <div class="text-[10px] text-amber-100/50 font-semibold tracking-wider">OC-22</div>
+    </div>
+
+    <!-- CENTER BRUSHED GOLD FACEPLATE + LCD SCREEN -->
+    <div class="faceplate-gold rounded-[20px] w-full h-full flex flex-col justify-between p-2.5 sm:p-3.5 relative overflow-hidden">
+
+      <!-- Top Faceplate Header -->
+      <div class="flex items-center justify-between px-1.5 mb-1 shrink-0">
+        <div class="flex items-center gap-1.5">
+          <span class="inline-block w-2 h-2 rounded-full bg-amber-900/50 shadow-inner"></span>
+          <span class="text-[10px] sm:text-xs font-extrabold tracking-[0.16em] text-[#5c161e] uppercase">
+            GAME &amp; WATCH
+          </span>
+        </div>
+
+        <div class="px-2.5 py-0.5 rounded bg-[#5c161e] text-[#ebd197] text-[11px] sm:text-xs font-extrabold tracking-[0.22em] shadow-sm">
+          OCTOPUS
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button id="btnFullPort" title="Toggle Fullscreen" class="portrait-controls px-2 py-0.5 rounded bg-[#5c161e]/15 border border-[#5c161e]/40 text-[#5c161e] text-[10px] font-bold active:scale-95">
+            FULL
+          </button>
+          <span class="inline-block w-2 h-2 rounded-full bg-amber-900/50 shadow-inner"></span>
+        </div>
+      </div>
+
+      <!-- RECESSED LCD SCREEN BEZEL -->
+      <div class="screen-bezel rounded-xl p-1.5 sm:p-2 flex-1 flex items-center justify-center min-h-0">
+        <div class="lcd-surface w-full h-full rounded-lg overflow-hidden flex items-center justify-center relative">
+
+          <!-- HIGH-PRECISION OC-22 MONOCHROME LCD + SUBTLE SILK OVERLAY (600x400) -->
+          <svg id="lcdSvg" viewBox="0 0 600 400" preserveAspectRatio="xMidYMid meet" class="w-full h-full">
+            <defs>
+              <!-- =============================================================== -->
+              <!-- MASK FOR STATIC MAIN OCTOPUS SILHOUETTE (TRUE TRANSPARENT LCD   -->
+              <!-- NEGATIVE-SPACE CUTOUTS FOR EYES, SIPHON, FROWN, FOLDS & SUCKERS)-->
+              <!-- =============================================================== -->
+              <mask id="octoBodyMask" maskUnits="userSpaceOnUse" x="0" y="0" width="600" height="400">
+                <rect x="0" y="0" width="600" height="400" fill="white" />
+
+                <!-- 1. Two Oval Negative-Space Eye Cutouts Beneath Heavy Brow -->
+                <g transform="translate(442, 134) rotate(-8)">
+                  <ellipse cx="0" cy="0" rx="11.5" ry="15.5" fill="black" />
+                  <!-- Thick Drooping Half-Closed Upper Eyelid (White in mask = Solid Ink) -->
+                  <path d="M -13,-17 L 13,-17 L 13,-1 Q 0,-4 -13,1 Z" fill="white" />
+                  <!-- Dark Pupil Looking Down-Left -->
+                  <ellipse cx="-3.5" cy="6.5" rx="4.6" ry="5.5" fill="white" />
+                </g>
+                <g transform="translate(465, 141) rotate(-6)">
+                  <ellipse cx="0" cy="0" rx="10.8" ry="14.8" fill="black" />
+                  <!-- Thick Drooping Half-Closed Upper Eyelid -->
+                  <path d="M -13,-16 L 13,-16 L 13,0 Q 0,-3 -13,2 Z" fill="white" />
+                  <!-- Dark Pupil Looking Down-Left -->
+                  <ellipse cx="-3.5" cy="6.5" rx="4.4" ry="5.2" fill="white" />
+                </g>
+
+                <!-- 2. Siphon / Funnel Ring Cutout (Left of Eyes, Tilted Oval Ring + Solid Center Hole) -->
+                <g transform="translate(415, 152) rotate(-20)">
+                  <ellipse cx="0" cy="0" rx="11.5" ry="17.5" fill="black" />
+                  <ellipse cx="0" cy="0" rx="5.8" ry="10.2" fill="white" />
+                </g>
+
+                <!-- 3. Grumpy Downturned Crescent Frown Cutout Below Eyes -->
+                <path d="M 435,172 C 447,165 466,170 472,188 C 462,178 446,175 434,179 C 431,177 432,173 435,172 Z" fill="black" />
+
+                <!-- 4. Muscular Collar Slit Creases (Left of Siphon where Left Arms Emerge) -->
+                <path d="M 358,147 C 373,144 387,149 396,156 C 385,154 371,151 357,153 Z" fill="black" />
+                <path d="M 366,174 C 379,166 391,163 401,164 C 392,169 380,174 369,180 Z" fill="black" />
+
+                <!-- 5. Two Small Oval Negative-Space Suckers on Upper-Left Short Curled Arm -->
+                <ellipse cx="381" cy="107" rx="4.8" ry="3.4" transform="rotate(28 381 107)" fill="black" />
+                <ellipse cx="390" cy="117" rx="4.4" ry="3.1" transform="rotate(35 390 117)" fill="black" />
+
+                <!-- 6. Three Underside U-Shaped Sucker Cutouts (+ Dark Center Nub) on Upper-Left Root -->
+                <g transform="translate(300, 152) rotate(-6)">
+                  <ellipse cx="0" cy="0" rx="6.5" ry="4.5" fill="black" />
+                  <circle cx="0" cy="2.2" r="2.2" fill="white" />
+                </g>
+                <g transform="translate(275, 156) rotate(-4)">
+                  <ellipse cx="0" cy="0" rx="6" ry="4.2" fill="black" />
+                  <circle cx="0" cy="2" r="2" fill="white" />
+                </g>
+                <g transform="translate(251, 158) rotate(-2)">
+                  <ellipse cx="0" cy="0" rx="5.2" ry="3.8" fill="black" />
+                  <circle cx="0" cy="1.8" r="1.8" fill="white" />
+                </g>
+
+                <!-- 7. Small Root Sucker Cutout Beneath Frown (Tentacle 4 Base) -->
+                <g transform="translate(442, 206) rotate(24)">
+                  <ellipse cx="0" cy="0" rx="5.2" ry="3.6" fill="black" />
+                  <circle cx="-1" cy="1.6" r="1.8" fill="white" />
+                </g>
+
+                <!-- 8. Underside U-Shaped Sucker Cutouts Along Upper-Right Static Curling Arm -->
+                <g transform="translate(521, 198) rotate(12)">
+                  <ellipse cx="0" cy="0" rx="5.6" ry="4.2" fill="black" />
+                  <circle cx="0" cy="2" r="2" fill="white" />
+                </g>
+                <g transform="translate(541, 195) rotate(-18)">
+                  <ellipse cx="0" cy="0" rx="5.6" ry="4.2" fill="black" />
+                  <circle cx="0" cy="2" r="2" fill="white" />
+                </g>
+                <g transform="translate(557, 183) rotate(-32)">
+                  <ellipse cx="0" cy="0" rx="5.2" ry="3.9" fill="black" />
+                  <circle cx="0" cy="1.8" r="1.8" fill="white" />
+                </g>
+
+                <!-- 9. Underside U-Shaped Sucker Cutouts Along Lower-Right Static Curling Arm -->
+                <g transform="translate(499, 222) rotate(32)">
+                  <ellipse cx="0" cy="0" rx="5.8" ry="4.2" fill="black" />
+                  <circle cx="0" cy="2" r="2" fill="white" />
+                </g>
+                <g transform="translate(518, 232) rotate(10)">
+                  <ellipse cx="0" cy="0" rx="5.8" ry="4.2" fill="black" />
+                  <circle cx="0" cy="2" r="2" fill="white" />
+                </g>
+                <g transform="translate(539, 230) rotate(-15)">
+                  <ellipse cx="0" cy="0" rx="5.5" ry="4.0" fill="black" />
+                  <circle cx="0" cy="1.9" r="1.9" fill="white" />
+                </g>
+                <g transform="translate(558, 221) rotate(-25)">
+                  <ellipse cx="0" cy="0" rx="5.0" ry="3.6" fill="black" />
+                  <circle cx="0" cy="1.7" r="1.7" fill="white" />
+                </g>
+              </mask>
+            </defs>
+
+            <!-- ================================================================= -->
+            <!-- 1. SUBTLE GLASS SILK-SCREEN OVERLAY (BOAT, LADDER, REEF, CHEST)   -->
+            <!-- ================================================================= -->
+            <g id="silkScreenOverlay">
+              <!-- Wavy Waterline -->
+              <path class="silk-wave" stroke-width="2.4" d="M 8,96 Q 30,88 52,96 T 96,96 T 140,96 T 184,96 T 228,96 T 272,96 T 316,96 T 360,96 T 404,96 T 448,96 T 492,96 T 536,96 T 592,96" />
+
+              <!-- Wooden Diving Boat (Top-Left) -->
+              <path class="silk-boat-fill" d="M 12,68 L 154,68 L 136,96 L 26,96 Z" />
+              <path class="silk-boat-stroke" stroke-width="2.8" d="M 12,68 L 154,68 L 136,96 L 26,96 Z" />
+              <path class="silk-boat-stroke" stroke-width="1.5" d="M 20,78 L 146,78 M 24,87 L 140,87" />
+
+              <!-- Rope Diving Ladder Below Boat -->
+              <path class="silk-boat-stroke" stroke-width="2.2" d="M 105,96 L 105,152 M 125,96 L 125,152 M 105,109 L 125,109 M 105,122 L 125,122 M 105,135 L 125,135 M 105,148 L 125,148" />
+
+              <!-- Clean Seabed Reef Contour -->
+              <path class="silk-reef-fill" d="M 0,378 L 55,369 L 120,375 L 205,369 L 295,376 L 385,370 L 465,375 L 545,368 L 600,374 L 600,400 L 0,400 Z" />
+              <path class="silk-reef-stroke" stroke-width="2.4" d="M 6,378 L 55,369 L 120,375 L 205,369 L 295,376 L 385,370 L 465,375 L 594,373" />
+
+              <!-- Sunken Open Treasure Chest at Bottom-Right (Diver Pos 4 Target) -->
+              <g transform="translate(502, 314)">
+                <!-- Open Chest Lid -->
+                <path class="silk-boat-fill" d="M 2,22 L 13,2 L 86,2 L 78,22 Z" />
+                <path class="silk-boat-stroke" stroke-width="2.4" d="M 2,22 L 13,2 L 86,2 L 78,22 Z" />
+                <!-- Gleaming Mound of Gold Inside -->
+                <path class="silk-gold-fill" d="M 7,22 Q 24,8 42,11 Q 60,7 76,22 Z" />
+                <circle cx="22" cy="18" r="4.5" class="silk-gold-fill" stroke="#5c2d16" stroke-width="1.1" />
+                <circle cx="38" cy="15" r="5" class="silk-gold-fill" stroke="#5c2d16" stroke-width="1.1" />
+                <circle cx="54" cy="16" r="5" class="silk-gold-fill" stroke="#5c2d16" stroke-width="1.1" />
+                <circle cx="67" cy="19" r="4.2" class="silk-gold-fill" stroke="#5c2d16" stroke-width="1.1" />
+                <!-- Chest Body -->
+                <rect x="0" y="22" width="80" height="36" rx="2.5" class="silk-boat-fill" />
+                <rect x="0" y="22" width="80" height="36" rx="2.5" class="silk-boat-stroke" stroke-width="2.6" />
+                <path class="silk-boat-stroke" stroke-width="2.2" d="M 16,22 L 16,58 M 64,22 L 64,58" />
+                <rect x="35" y="29" width="10" height="12" rx="1.5" class="silk-gold-fill" stroke="#5c2d16" stroke-width="1.6" />
+              </g>
+            </g>
+
+            <!-- ================================================================= -->
+            <!-- 2. SCORE DISPLAY, MODE INDICATORS & WAITING BOAT CREW             -->
+            <!-- ================================================================= -->
+            <g id="hudLayer">
+              <!-- Mode Labels -->
+              <text id="lblGameA" x="220" y="34" font-size="13" class="lcd-label seg">GAME A</text>
+              <text id="lblGameB" x="220" y="52" font-size="13" class="lcd-label seg">GAME B</text>
+
+              <!-- Sound Bell Icon -->
+              <g id="segSound" class="seg" transform="translate(292, 22)">
+                <path d="M 8,2 C 4,2 2,5 2,9 L 2,14 L 0,17 L 16,17 L 14,14 L 14,9 C 14,5 12,2 8,2 Z M 6,18.5 A 2.2,2.2 0 0 0 10,18.5 Z" />
+              </g>
+
+              <!-- MISS Label & 3 Mini Crosshair-Helmet Diver Miss Icons -->
+              <text id="lblMiss" x="330" y="28" font-size="11.5" class="lcd-label seg">MISS</text>
+              <g id="missIcon1" class="seg" transform="translate(332, 34)">
+                <path d="M 10,0 A 10,10 0 1,1 9.99,0 Z M 10,2.5 A 5.5,5.5 0 1,0 10.01,2.5 Z M 9.1,2.5 L 10.9,2.5 L 10.9,13.5 L 9.1,13.5 Z M 4.5,7.1 L 15.5,7.1 L 15.5,8.9 L 4.5,8.9 Z M 7,16.2 Q 10,14.5 13,16.2 Q 10,15.6 7,16.2 Z" />
+              </g>
+              <g id="missIcon2" class="seg" transform="translate(358, 34)">
+                <path d="M 10,0 A 10,10 0 1,1 9.99,0 Z M 10,2.5 A 5.5,5.5 0 1,0 10.01,2.5 Z M 9.1,2.5 L 10.9,2.5 L 10.9,13.5 L 9.1,13.5 Z M 4.5,7.1 L 15.5,7.1 L 15.5,8.9 L 4.5,8.9 Z M 7,16.2 Q 10,14.5 13,16.2 Q 10,15.6 7,16.2 Z" />
+              </g>
+              <g id="missIcon3" class="seg" transform="translate(384, 34)">
+                <path d="M 10,0 A 10,10 0 1,1 9.99,0 Z M 10,2.5 A 5.5,5.5 0 1,0 10.01,2.5 Z M 9.1,2.5 L 10.9,2.5 L 10.9,13.5 L 9.1,13.5 Z M 4.5,7.1 L 15.5,7.1 L 15.5,8.9 L 4.5,8.9 Z M 7,16.2 Q 10,14.5 13,16.2 Q 10,15.6 7,16.2 Z" />
+              </g>
+
+              <!-- 4-Digit 7-Segment LCD Score Readout (Top-Right) -->
+              <g id="scoreDigits" transform="translate(432, 16)"></g>
+
+              <!-- Waiting Reserve Divers Seated in Left Side of Wooden Boat (OC-22 Crew) -->
+              <g id="crewDiver1" class="seg" transform="translate(24, 37)">
+                <path d="M 13,0 A 12,12 0 1,1 12.99,0 Z M 14.5,3.2 A 6.2,6.2 0 1,0 14.51,3.2 Z M 13.6,3.2 L 15.4,3.2 L 15.4,15.6 L 13.6,15.6 Z M 8.3,8.5 L 20.7,8.5 L 20.7,10.3 L 8.3,10.3 Z M 6,22 L 20,22 L 22,31 L 4,31 Z" />
+              </g>
+              <g id="crewDiver2" class="seg" transform="translate(56, 37)">
+                <path d="M 13,0 A 12,12 0 1,1 12.99,0 Z M 14.5,3.2 A 6.2,6.2 0 1,0 14.51,3.2 Z M 13.6,3.2 L 15.4,3.2 L 15.4,15.6 L 13.6,15.6 Z M 8.3,8.5 L 20.7,8.5 L 20.7,10.3 L 8.3,10.3 Z M 6,22 L 20,22 L 22,31 L 4,31 Z" />
+              </g>
+            </g>
+
+            <!-- ================================================================= -->
+            <!-- 3. AUTHENTIC MAIN OCTOPUS SOLID LCD INK SILHOUETTE                -->
+            <!-- Matches Octopus Spirit / OC-22: Smooth Tilted Bulbous Dome,       -->
+            <!-- Heavy-Lidded Eyes, Oval Siphon Ring, Grumpy Frown, Collar Folds,  -->
+            <!-- Short Curled Upper-Left Tip, and Right Curling Sucker Tentacles   -->
+            <!-- ================================================================= -->
+            <g id="octopusMainBody" mask="url(#octoBodyMask)">
+              <!-- Main Smooth Bulbous Head/Mantle + Upper-Left Root + Muscular Collar + Tentacle 4 Base -->
+              <path class="lcd-ink-static" d="
+                M 432,107
+                C 438,94 452,89 464,92
+                C 482,66 525,58 550,78
+                C 574,98 566,144 534,166
+                C 518,176 508,180 498,182
+                C 486,196 474,210 460,221
+                L 437,212
+                C 432,200 426,194 414,191
+                C 394,189 374,199 354,210
+                L 343,194
+                C 353,182 364,173 374,167
+                C 352,171 325,178 298,183
+                L 304,161
+                C 282,163 260,162 240,156
+                C 258,143 280,141 302,130
+                C 326,112 352,103 382,121
+                C 374,108 367,98 358,91
+                C 375,78 404,85 411,107
+                C 415,117 422,121 428,118
+                C 428,113 429,110 432,107
+                Z" />
+
+              <!-- Upper-Right Static Curling Tentacle -->
+              <path class="lcd-ink-static" d="
+                M 494,168
+                C 514,178 534,178 554,158
+                C 572,141 590,148 591,170
+                C 582,164 573,167 566,178
+                C 552,202 522,209 488,188
+                Z" />
+
+              <!-- Lower-Right Static Curling Tentacle -->
+              <path class="lcd-ink-static" d="
+                M 474,188
+                C 502,212 532,216 558,200
+                C 575,190 590,198 595,213
+                C 583,211 574,213 564,222
+                C 538,244 500,238 462,204
+                Z" />
+
+              <!-- Short Base Wedge for Tentacle 3 Under Collar -->
+              <path class="lcd-ink-static" d="
+                M 390,187
+                L 416,192
+                L 407,212
+                L 382,204
+                Z" />
+            </g>
+
+            <!-- ================================================================= -->
+            <!-- 4. AUTHENTIC SEPARATED LCD HUNTING TENTACLES (1 TO 4)             -->
+            <!-- Curved Wedge/Rhomboid Blocks + Narrow LCD Gaps + Inner Negative-  -->
+            <!-- Space D/Oval Sucker Cutouts + Sharp Hooked Terminal Tips          -->
+            <!-- ================================================================= -->
+            <g id="huntingTentacles">
+
+              <!-- TENTACLE 1 (4 Segments): Reaches Left from Upper-Left Root (240,156) to Pos 1 (132,162) -->
+              <!-- T1 Seg 1 -->
+              <path id="t1_s1" class="seg" d="
+                M 235,147 C 224,149 213,153 204,159 C 212,167 224,169 236,164 Z
+                M 225,157 C 228,157 229,161 224,162 C 219,163 218,158 225,157 Z" />
+              <!-- T1 Seg 2 -->
+              <path id="t1_s2" class="seg" d="
+                M 199,154 C 188,156 177,160 168,166 C 176,173 188,174 200,168 Z
+                M 189,163 C 192,163 193,167 188,168 C 183,169 182,164 189,163 Z" />
+              <!-- T1 Seg 3 -->
+              <path id="t1_s3" class="seg" d="
+                M 163,159 C 152,160 142,163 134,168 C 142,175 153,176 164,170 Z
+                M 153,167 C 156,167 156,171 152,171 C 147,172 147,168 153,167 Z" />
+              <!-- T1 Seg 4 (Sharp Hooked Terminal Tip at Diver Pos 1) -->
+              <path id="t1_s4" class="seg" d="
+                M 130,164 C 118,163 106,157 96,149 C 102,163 115,173 129,173 Z" />
+
+              <!-- TENTACLE 2 (4 Segments): Reaches Diagonally Down-Left from (336,198) to Pos 2 (208,292) -->
+              <!-- T2 Seg 1 -->
+              <path id="t2_s1" class="seg" d="
+                M 332,192 L 303,210 L 312,225 L 341,206 Z
+                M 326,208 C 329,210 326,215 321,215 C 316,215 319,207 326,208 Z" />
+              <!-- T2 Seg 2 -->
+              <path id="t2_s2" class="seg" d="
+                M 298,214 L 269,234 L 278,248 L 307,228 Z
+                M 292,231 C 295,233 292,238 287,238 C 282,238 285,230 292,231 Z" />
+              <!-- T2 Seg 3 -->
+              <path id="t2_s3" class="seg" d="
+                M 264,238 L 236,259 L 245,272 L 273,251 Z
+                M 258,255 C 261,257 258,262 253,262 C 249,262 251,254 258,255 Z" />
+              <!-- T2 Seg 4 (Sharp Curved Lethal Tip at Diver Pos 2) -->
+              <path id="t2_s4" class="seg" d="
+                M 231,263 C 219,272 208,279 196,282 C 207,290 222,286 239,275 Z" />
+
+              <!-- TENTACLE 3 (5 Segments): Reaches Down-Center from (384,209) to Pos 3 (346,326) -->
+              <!-- T3 Seg 1 -->
+              <path id="t3_s1" class="seg" d="
+                M 382,208 L 372,229 L 389,236 L 401,215 Z
+                M 389,222 C 392,225 389,230 384,228 C 380,226 384,220 389,222 Z" />
+              <!-- T3 Seg 2 -->
+              <path id="t3_s2" class="seg" d="
+                M 370,234 L 361,256 L 377,262 L 387,240 Z
+                M 376,248 C 379,251 376,256 371,254 C 367,252 371,246 376,248 Z" />
+              <!-- T3 Seg 3 -->
+              <path id="t3_s3" class="seg" d="
+                M 359,261 L 351,283 L 366,289 L 375,267 Z
+                M 365,275 C 368,278 365,283 360,281 C 356,279 360,273 365,275 Z" />
+              <!-- T3 Seg 4 -->
+              <path id="t3_s4" class="seg" d="
+                M 349,288 L 342,309 L 356,314 L 364,293 Z
+                M 354,301 C 357,303 354,308 350,306 C 347,304 350,299 354,301 Z" />
+              <!-- T3 Seg 5 (Sharp Hooked Terminal Tip at Diver Pos 3) -->
+              <path id="t3_s5" class="seg" d="
+                M 340,314 C 335,326 328,336 319,343 C 334,342 346,333 354,319 Z" />
+
+              <!-- TENTACLE 4 (4 Segments): Reaches Down-Right from (438,215) to Pos 4 in Front of Chest (470,316) -->
+              <!-- T4 Seg 1 -->
+              <path id="t4_s1" class="seg" d="
+                M 438,217 L 448,242 L 466,234 L 456,210 Z
+                M 451,226 C 455,225 458,230 453,233 C 448,235 446,228 451,226 Z" />
+              <!-- T4 Seg 2 -->
+              <path id="t4_s2" class="seg" d="
+                M 450,247 L 460,272 L 477,264 L 467,240 Z
+                M 463,256 C 467,255 470,260 465,263 C 460,265 458,258 463,256 Z" />
+              <!-- T4 Seg 3 -->
+              <path id="t4_s3" class="seg" d="
+                M 462,277 L 471,301 L 487,294 L 478,270 Z
+                M 474,286 C 478,285 480,290 476,292 C 471,294 469,288 474,286 Z" />
+              <!-- T4 Seg 4 (Sharp Hooked Terminal Tip Guarding Treasure Chest at Pos 4) -->
+              <path id="t4_s4" class="seg" d="
+                M 473,306 C 477,320 481,332 490,341 C 493,327 492,312 488,299 Z" />
+            </g>
+
+            <!-- ================================================================= -->
+            <!-- 5. ICONIC MID-WATER COILED CAPTURE ANIMATION (EXACT OCTOPUS       -->
+            <!--    SPIRIT POSE BENEATH TENTACLE 1 ROOT! 2 THRASHING FRAMES)       -->
+            <!-- ================================================================= -->
+            <g id="captureZone">
+              <!-- Shared Coiled Segmented Tentacle Ring + Crosshair-Helmet Diver Head -->
+              <g id="capCoilCore" class="seg">
+                <!-- Wrapping Segmented Wedge Blocks With Inner Negative-Space Sucker Cutouts -->
+                <!-- Upper-Left Coil Block -->
+                <path d="M 270,180 L 243,195 L 253,210 L 281,195 Z
+                         M 264,193 C 268,194 266,200 261,200 C 256,200 259,192 264,193 Z" />
+                <!-- Far-Left Curve Block -->
+                <path d="M 239,200 L 233,227 L 249,231 L 254,205 Z
+                         M 244,215 C 247,217 245,223 241,221 C 237,219 240,213 244,215 Z" />
+                <!-- Lower-Left Curl Block -->
+                <path d="M 236,233 L 255,253 L 266,242 L 248,224 Z
+                         M 251,238 C 254,240 251,245 247,243 C 244,240 248,236 251,238 Z" />
+                <!-- Right Descending Arm Block 1 -->
+                <path d="M 314,206 L 296,227 L 311,237 L 329,216 Z
+                         M 313,221 C 317,223 314,229 309,227 C 305,225 309,219 313,221 Z" />
+                <!-- Right Descending Arm Block 2 -->
+                <path d="M 295,233 L 289,258 L 305,262 L 311,238 Z
+                         M 299,246 C 303,248 300,254 296,252 C 292,250 295,244 299,246 Z" />
+                <!-- Bottom Tapering Wedge Tip -->
+                <path d="M 289,264 L 293,289 C 301,283 306,274 305,266 Z
+                         M 297,271 C 300,272 299,277 295,276 C 293,275 294,270 297,271 Z" />
+
+                <!-- Captured Crosshair-Helmet Diver Head Tilted Inside the Coil! -->
+                <g transform="translate(277, 222) rotate(18)">
+                  <path d="
+                    M 0,-18 A 18,18 0 1,1 -0.01,-18 Z
+                    M 3,-13 A 9.5,9.5 0 1,0 3.01,-13 Z
+                    M 1.8,-13 L 4.2,-13 L 4.2,6 L 1.8,6 Z
+                    M -6.5,-4.7 L 12.5,-4.7 L 12.5,-2.3 L -6.5,-2.3 Z
+                    M -8,9 C -3,6 3,7 6,12 C 1,10 -4,9 -8,11 Z" />
+                </g>
+              </g>
+
+              <!-- Thrashing Limbs Frame A (Arms & Swim-Fins Flailing Outward Wide) -->
+              <g id="capLimbsA" class="seg">
+                <!-- Upper-Right Flailing Two-Pronged Gloved Hand -->
+                <path d="M 289,202 L 301,187 C 304,183 309,185 306,190 L 302,194 L 309,193 C 313,193 313,198 308,199 L 294,206 Z" />
+                <!-- Lower-Left Kicking Split Swim-Fin -->
+                <path d="M 269,244 L 257,260 L 247,263 L 254,268 L 261,264 L 265,271 L 270,264 L 266,257 L 275,247 Z" />
+                <!-- Right Kicking Split Swim-Fin -->
+                <path d="M 314,242 L 333,245 L 342,240 L 343,247 L 335,249 L 341,256 L 334,258 L 328,250 L 313,248 Z" />
+              </g>
+
+              <!-- Thrashing Limbs Frame B (Alternate Flailing Angles) -->
+              <g id="capLimbsB" class="seg">
+                <!-- Left Flailing Gloved Hand -->
+                <path d="M 260,206 L 246,192 C 242,189 246,184 250,188 L 254,193 L 256,186 C 258,182 262,184 261,189 L 264,203 Z" />
+                <!-- Lower Center-Left Kicking Fin -->
+                <path d="M 277,246 L 272,266 L 264,273 L 271,276 L 276,270 L 281,277 L 285,270 L 279,263 L 283,247 Z" />
+                <!-- Lower-Right Kicking Split Swim-Fin -->
+                <path d="M 311,255 L 329,264 L 338,262 L 337,269 L 330,269 L 333,277 L 326,277 L 323,268 L 309,260 Z" />
+              </g>
+            </g>
+
+            <!-- ================================================================= -->
+            <!-- 6. PLAYABLE DIVER POSITIONS (POS 0 TO POS 4)                      -->
+            <!-- Authentic Crosshair-Grid Diving Helmet + Gloved Hands + Swim-Fins -->
+            <!-- ================================================================= -->
+            <g id="playerDiverLayer">
+
+              <!-- POS 0: Diver Standing Ready on Right Deck of Boat -->
+              <g id="diverPos0" class="seg" transform="translate(106, 30)">
+                <!-- Crosshair Diving Helmet + Body + Legs Standing on Deck -->
+                <path d="
+                  M 14,0 A 13,13 0 1,1 13.99,0 Z
+                  M 16,3.5 A 6.8,6.8 0 1,0 16.01,3.5 Z
+                  M 15,3.5 L 17,3.5 L 17,17.1 L 15,17.1 Z
+                  M 9.2,9.3 L 22.8,9.3 L 22.8,11.3 L 9.2,11.3 Z
+                  M 8,24 L 21,24 L 23,38 L 6,38 Z
+                  M 6,25 L 0,32 L 3,35 L 8,29 Z
+                  M 22,25 L 29,31 L 26,34 L 20,29 Z" />
+                <!-- Loot Sack Held at Boat Deck (Flashes briefly on return) -->
+                <path id="bagPos0" class="seg" d="M -8,28 L -1,25 L 3,31 C 6,37 3,43 -4,43 C -11,43 -13,36 -8,28 Z" />
+              </g>
+
+              <!-- POS 1: Diver Suspended Below Boat Ladder (Target of Tentacle 1) -->
+              <g id="diverPos1" transform="translate(66, 144)">
+                <g id="bodyPos1" class="seg">
+                  <!-- Crosshair Helmet -->
+                  <path d="
+                    M 22,0 A 14.5,14.5 0 1,1 21.99,0 Z
+                    M 24.5,4 A 7.8,7.8 0 1,0 24.51,4 Z
+                    M 23.4,4 L 25.6,4 L 25.6,19.6 L 23.4,19.6 Z
+                    M 16.7,10.7 L 32.3,10.7 L 32.3,12.9 L 16.7,12.9 Z
+                    M 16,21.5 Q 20,19.5 24,22 Q 20,21 16,22.5 Z" />
+                  <!-- Torso, Ladder-Gripping Gloved Arm & Split Swim-Fins -->
+                  <path d="
+                    M 13,27 L 29,27 L 27,45 L 12,44 Z
+                    M 28,28 L 39,20 C 42,18 44,21 41,24 L 30,33 Z
+                    M 13,29 L 3,36 C 0,38 2,42 6,39 L 14,34 Z
+                    M 13,44 L 6,57 L 0,61 L 5,64 L 11,59 L 15,45 Z
+                    M 25,44 L 30,57 L 37,61 L 32,65 L 26,60 L 21,45 Z" />
+                </g>
+                <!-- Heavy Gold Loot Sack Held Under Left Arm -->
+                <path id="bagPos1" class="seg" d="
+                  M -3,35 L 6,33 L 8,38 C 12,44 9,53 1,53 C -7,53 -10,44 -4,38 Z
+                  M 0,42 L 3,42 L 3,48 L 0,48 Z" />
+              </g>
+
+              <!-- POS 2: Diver Advancing Across Left Seabed (Target of Tentacle 2) -->
+              <g id="diverPos2" transform="translate(154, 272)">
+                <g id="bodyPos2" class="seg">
+                  <!-- Crosshair Helmet -->
+                  <path d="
+                    M 22,0 A 14.5,14.5 0 1,1 21.99,0 Z
+                    M 24.8,4 A 7.8,7.8 0 1,0 24.81,4 Z
+                    M 23.7,4 L 25.9,4 L 25.9,19.6 L 23.7,19.6 Z
+                    M 17,10.7 L 32.6,10.7 L 32.6,12.9 L 17,12.9 Z
+                    M 16,21.5 Q 20,19.5 24,22 Q 20,21 16,22.5 Z" />
+                  <!-- Walking/Swimming Torso, Gloved Hands & Split Swim-Fins -->
+                  <path d="
+                    M 13,27 L 30,27 L 28,46 L 12,45 Z
+                    M 29,29 L 41,34 C 44,35 43,39 39,38 L 28,34 Z
+                    M 13,29 L 3,36 C 0,38 2,42 6,39 L 14,34 Z
+                    M 13,45 L 5,58 L -3,60 L 1,64 L 10,61 L 17,46 Z
+                    M 26,45 L 33,58 L 42,60 L 39,64 L 29,61 L 21,46 Z" />
+                </g>
+                <!-- Gold Loot Sack -->
+                <path id="bagPos2" class="seg" d="
+                  M -4,36 L 5,34 L 7,39 C 11,45 8,54 0,54 C -8,54 -11,45 -5,39 Z
+                  M -1,43 L 2,43 L 2,49 L -1,49 Z" />
+              </g>
+
+              <!-- POS 3: Diver Crossing Center Seabed (Target of Tentacle 3) -->
+              <g id="diverPos3" transform="translate(284, 304)">
+                <g id="bodyPos3" class="seg">
+                  <!-- Crosshair Helmet -->
+                  <path d="
+                    M 22,0 A 14.5,14.5 0 1,1 21.99,0 Z
+                    M 24.8,4 A 7.8,7.8 0 1,0 24.81,4 Z
+                    M 23.7,4 L 25.9,4 L 25.9,19.6 L 23.7,19.6 Z
+                    M 17,10.7 L 32.6,10.7 L 32.6,12.9 L 17,12.9 Z
+                    M 16,21.5 Q 20,19.5 24,22 Q 20,21 16,22.5 Z" />
+                  <!-- Torso, Gloved Hands & Seabed Swim-Fins -->
+                  <path d="
+                    M 13,27 L 30,27 L 28,46 L 12,45 Z
+                    M 29,29 L 41,33 C 44,34 43,38 39,37 L 28,34 Z
+                    M 13,29 L 3,36 C 0,38 2,42 6,39 L 14,34 Z
+                    M 13,45 L 6,59 L -2,61 L 2,65 L 11,62 L 17,46 Z
+                    M 26,45 L 33,59 L 42,61 L 39,65 L 29,62 L 21,46 Z" />
+                </g>
+                <!-- Gold Loot Sack -->
+                <path id="bagPos3" class="seg" d="
+                  M -4,36 L 5,34 L 7,39 C 11,45 8,54 0,54 C -8,54 -11,45 -5,39 Z
+                  M -1,43 L 2,43 L 2,49 L -1,49 Z" />
+              </g>
+
+              <!-- POS 4: Diver Crouched Right in Front of Sunken Chest (Target of Tentacle 4) -->
+              <g id="diverPos4" transform="translate(418, 302)">
+                <g id="bodyPos4" class="seg">
+                  <!-- Crosshair Helmet Leaning Toward Chest -->
+                  <path d="
+                    M 24,0 A 14.5,14.5 0 1,1 23.99,0 Z
+                    M 27,4 A 7.8,7.8 0 1,0 27.01,4 Z
+                    M 25.9,4 L 28.1,4 L 28.1,19.6 L 25.9,19.6 Z
+                    M 19.2,10.7 L 34.8,10.7 L 34.8,12.9 L 19.2,12.9 Z
+                    M 18,21.5 Q 22,19.5 26,22 Q 22,21 18,22.5 Z" />
+                  <!-- Crouching Torso & Stabilizing Swim-Fins -->
+                  <path d="
+                    M 14,27 L 31,27 L 29,46 L 13,45 Z
+                    M 14,29 L 4,36 C 1,38 3,42 7,39 L 15,34 Z
+                    M 14,45 L 6,59 L -2,61 L 2,65 L 11,62 L 18,46 Z
+                    M 27,45 L 34,59 L 43,61 L 40,65 L 30,62 L 22,46 Z" />
+                </g>
+
+                <!-- Normal Resting Right Arm at Chest -->
+                <path id="armIdlePos4" class="seg" d="
+                  M 30,29 L 42,35 C 45,36 44,40 40,39 L 29,34 Z" />
+
+                <!-- Reaching Gloved Arm Plunging Into Treasure Chest + Gleaming Gold Handful! -->
+                <g id="armGrabPos4" class="seg">
+                  <path d="
+                    M 30,28 L 58,24 C 63,23 65,26 61,28 L 57,29 L 63,31 C 66,32 64,35 60,34 L 30,34 Z" />
+                  <!-- Sparkling Gold Bars/Coins Pulled From Chest -->
+                  <circle cx="69" cy="24" r="3.4" />
+                  <circle cx="75" cy="29" r="3.0" />
+                  <path d="M 67,15 L 70,10 M 76,18 L 81,15" class="seg-stroke" stroke-width="2" />
+                </g>
+
+                <!-- Heavy Gold Loot Sack at Pos 4 -->
+                <path id="bagPos4" class="seg" d="
+                  M -3,36 L 6,34 L 8,39 C 12,45 9,54 1,54 C -7,54 -10,45 -4,39 Z
+                  M 0,43 L 3,43 L 3,49 L 0,49 Z" />
+              </g>
+
+            </g>
+
+            <!-- GAME OVER LCD STAMP (Bottom-Left Above Seabed When 3 Misses Reached) -->
+            <text id="lblGameOver" x="34" y="232" font-size="18" class="lcd-label seg" letter-spacing="2.5">GAME OVER</text>
+
+          </svg>
+
+          <!-- Subtle Tap-to-Start Banner Hint on Initial Boot -->
+          <div id="startHint" class="pointer-events-none absolute bottom-2 left-1/2 -translate-x-1/2 px-3 py-0.5 rounded-full bg-[#1c2218]/80 text-[#d7e2c3] text-[10px] sm:text-xs font-bold tracking-wider uppercase shadow transition-opacity duration-300">
+            Press GAME A / B or RIGHT to Dive
+          </div>
+        </div>
+      </div>
+
+      <!-- PORTRAIT CONTROLS DECK (Shown on Phones in Portrait Orientation) -->
+      <div class="portrait-controls flex-col justify-between pt-2.5 pb-1 px-1 gap-2.5 shrink-0">
+        <!-- System Mini Buttons Row -->
+        <div class="flex items-center justify-center gap-3 sm:gap-4">
+          <div class="flex flex-col items-center">
+            <button id="btnGameAPort" class="btn-sys w-14 h-7 rounded-full text-[10px] font-extrabold text-stone-900">A</button>
+            <span class="text-[9px] font-bold text-[#4a1218] mt-1 tracking-wider">GAME A</span>
+          </div>
+          <div class="flex flex-col items-center">
+            <button id="btnGameBPort" class="btn-sys w-14 h-7 rounded-full text-[10px] font-extrabold text-stone-900">B</button>
+            <span class="text-[9px] font-bold text-[#4a1218] mt-1 tracking-wider">GAME B</span>
+          </div>
+          <div class="flex flex-col items-center">
+            <button id="btnSoundPort" class="btn-sys w-14 h-7 rounded-full text-[10px] font-extrabold text-stone-900">SND</button>
+            <span class="text-[9px] font-bold text-[#4a1218] mt-1 tracking-wider">SOUND</span>
+          </div>
+          <div class="flex flex-col items-center">
+            <button id="btnBestPort" class="btn-sys w-14 h-7 rounded-full text-[10px] font-extrabold text-stone-900">TOP</button>
+            <span class="text-[9px] font-bold text-[#4a1218] mt-1 tracking-wider">HIGH</span>
+          </div>
+        </div>
+
+        <!-- Big Dual Crimson LEFT / RIGHT Thumb Buttons -->
+        <div class="flex items-center justify-between px-3 sm:px-6 pt-0.5">
+          <div class="flex flex-col items-center gap-1">
+            <div class="btn-well p-2.5 rounded-full">
+              <button id="btnLeftPort" aria-label="Move Left / Return to Boat" class="btn-action w-20 h-20 sm:w-24 sm:h-24 rounded-full flex items-center justify-center text-white">
+                <svg class="w-11 h-11 drop-shadow" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M15.41 16.59L10.83 12l4.58-4.59L14 6l-6 6 6 6 1.41-1.41z"/>
+                </svg>
+              </button>
+            </div>
+            <span class="text-[11px] font-extrabold tracking-widest text-[#4a1218]">LEFT (BOAT)</span>
+          </div>
+
+          <!-- Center Speaker Grille Dots -->
+          <div class="grid grid-cols-3 gap-1.5 opacity-65">
+            <span class="w-1.5 h-1.5 rounded-full bg-stone-900"></span>
+            <span class="w-1.5 h-1.5 rounded-full bg-stone-900"></span>
+            <span class="w-1.5 h-1.5 rounded-full bg-stone-900"></span>
+            <span class="w-1.5 h-1.5 rounded-full bg-stone-900"></span>
+            <span class="w-1.5 h-1.5 rounded-full bg-stone-900"></span>
+            <span class="w-1.5 h-1.5 rounded-full bg-stone-900"></span>
+            <span class="w-1.5 h-1.5 rounded-full bg-stone-900"></span>
+            <span class="w-1.5 h-1.5 rounded-full bg-stone-900"></span>
+            <span class="w-1.5 h-1.5 rounded-full bg-stone-900"></span>
+          </div>
+
+          <div class="flex flex-col items-center gap-1">
+            <div class="btn-well p-2.5 rounded-full">
+              <button id="btnRightPort" aria-label="Move Right / Grab Gold" class="btn-action w-20 h-20 sm:w-24 sm:h-24 rounded-full flex items-center justify-center text-white">
+                <svg class="w-11 h-11 drop-shadow" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.41z"/>
+                </svg>
+              </button>
+            </div>
+            <span class="text-[11px] font-extrabold tracking-widest text-[#4a1218]">RIGHT (GOLD)</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- RIGHT THUMB WING (Landscape Mode) -->
+    <div class="landscape-side hidden flex-col items-center justify-between h-full w-28 py-2 shrink-0">
+      <!-- System Pill Buttons Stack -->
+      <div class="flex flex-col items-center gap-2 w-full">
+        <div class="flex items-center gap-2">
+          <div class="flex flex-col items-center">
+            <button id="btnGameALand" class="btn-sys w-11 h-6 rounded-full text-[9px] font-extrabold text-stone-900">A</button>
+            <span class="text-[8px] font-bold text-amber-200/85 mt-0.5">GAME A</span>
+          </div>
+          <div class="flex flex-col items-center">
+            <button id="btnGameBLand" class="btn-sys w-11 h-6 rounded-full text-[9px] font-extrabold text-stone-900">B</button>
+            <span class="text-[8px] font-bold text-amber-200/85 mt-0.5">GAME B</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <div class="flex flex-col items-center">
+            <button id="btnSoundLand" class="btn-sys w-11 h-6 rounded-full text-[9px] font-extrabold text-stone-900">SND</button>
+            <span class="text-[8px] font-bold text-amber-200/85 mt-0.5">SOUND</span>
+          </div>
+          <div class="flex flex-col items-center">
+            <button id="btnBestLand" class="btn-sys w-11 h-6 rounded-full text-[9px] font-extrabold text-stone-900">TOP</button>
+            <span class="text-[8px] font-bold text-amber-200/85 mt-0.5">HIGH</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Big Thumb Button (Landscape) -->
+      <div class="flex flex-col items-center gap-1.5">
+        <div class="btn-well p-2.5 rounded-full">
+          <button id="btnRightLand" aria-label="Move Right / Grab Gold" class="btn-action w-20 h-20 rounded-full flex items-center justify-center text-white">
+            <svg class="w-10 h-10 drop-shadow" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.41z"/>
+            </svg>
+          </button>
+        </div>
+        <span class="text-[11px] font-extrabold tracking-widest text-amber-200/90">RIGHT</span>
+      </div>
+
+      <div class="text-[9px] text-amber-100/50 font-semibold tracking-widest uppercase">GOLD</div>
+    </div>
+
+  </main>
+
+  <script>
+    // =========================================================================
+    // 1. 4-DIGIT 7-SEGMENT LCD SCORE DISPLAY GENERATOR
+    // =========================================================================
+    const DIGIT_MAP = {
+      ' ': [],
+      '0': ['a', 'b', 'c', 'd', 'e', 'f'],
+      '1': ['b', 'c'],
+      '2': ['a', 'b', 'g', 'e', 'd'],
+      '3': ['a', 'b', 'g', 'c', 'd'],
+      '4': ['f', 'g', 'b', 'c'],
+      '5': ['a', 'f', 'g', 'c', 'd'],
+      '6': ['a', 'f', 'e', 'd', 'c', 'g'],
+      '7': ['a', 'b', 'c'],
+      '8': ['a', 'b', 'c', 'd', 'e', 'f', 'g'],
+      '9': ['a', 'b', 'c', 'd', 'f', 'g']
+    };
+
+    const SEG_PATHS = {
+      a: 'M 4,2 L 22,2 L 19,6 L 7,6 Z',
+      b: 'M 23,3 L 25,18 L 21,16 L 19,7 Z',
+      c: 'M 25,20 L 23,35 L 19,31 L 21,22 Z',
+      d: 'M 22,36 L 4,36 L 7,32 L 19,32 Z',
+      e: 'M 3,35 L 1,20 L 5,22 L 7,31 Z',
+      f: 'M 1,18 L 3,3 L 7,7 L 5,16 Z',
+      g: 'M 4,19 L 7,17 L 19,17 L 22,19 L 19,21 L 7,21 Z'
+    };
+
+    const scoreContainer = document.getElementById('scoreDigits');
+    const digitSegmentEls = [];
+
+    for (let i = 0; i < 4; i++) {
+      const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+      g.setAttribute('transform', `translate(${i * 32}, 0) skewX(-6)`);
+      const map = {};
+      for (const [key, d] of Object.entries(SEG_PATHS)) {
+        const p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        p.setAttribute('d', d);
+        p.setAttribute('class', 'seg');
+        g.appendChild(p);
+        map[key] = p;
+      }
+      scoreContainer.appendChild(g);
+      digitSegmentEls.push(map);
+    }
+
+    function renderNumberToLCD(num) {
+      const clamped = Math.max(0, Math.min(9999, num));
+      const str = String(clamped).padStart(4, ' ');
+      for (let i = 0; i < 4; i++) {
+        const ch = str[i];
+        const activeList = DIGIT_MAP[ch] || [];
+        for (const [segKey, el] of Object.entries(digitSegmentEls[i])) {
+          el.classList.toggle('on', activeList.includes(segKey));
+        }
+      }
+    }
+
+    // =========================================================================
+    // 2. AUTHENTIC PIEZO SPEAKER AUDIO & ANDROID HAPTICS
+    // =========================================================================
+    let audioCtx = null;
+    let soundEnabled = true;
+
+    function ensureAudio() {
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) audioCtx = new Ctx();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
+      }
+    }
+
+    function beep(freq = 1200, durationMs = 28, type = 'square', gainVal = 0.075) {
+      if (!soundEnabled) return;
+      ensureAudio();
+      if (!audioCtx) return;
+      try {
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(gainVal, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + durationMs / 1000);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + durationMs / 1000 + 0.005);
+      } catch (_) {}
+    }
+
+    function vibrate(pattern) {
+      if (navigator.vibrate) {
+        try { navigator.vibrate(pattern); } catch (_) {}
+      }
+    }
+
+    const SFX = {
+      tick(pitchIdx) {
+        const pitches = [680, 740, 680, 620];
+        beep(pitches[pitchIdx % 4], 16, 'square', 0.035);
+      },
+      step() {
+        beep(1320, 26, 'square', 0.075);
+        vibrate(10);
+      },
+      blocked() {
+        beep(310, 45, 'square', 0.06);
+        vibrate(18);
+      },
+      grabGold() {
+        beep(1980, 35, 'square', 0.09);
+        setTimeout(() => beep(2480, 40, 'square', 0.09), 42);
+        vibrate([14, 20, 14]);
+      },
+      boatBonus() {
+        const notes = [1568, 1975, 2349];
+        notes.forEach((n, idx) => {
+          setTimeout(() => beep(n, 48, 'square', 0.09), idx * 60);
+        });
+        vibrate([18, 25, 25]);
+      },
+      missAlarm() {
+        beep(360, 115, 'square', 0.11);
+        vibrate(65);
+      },
+      missClearBonus() {
+        const notes = [1318, 1568, 1975, 2637];
+        notes.forEach((n, idx) => {
+          setTimeout(() => beep(n, 55, 'square', 0.09), idx * 65);
+        });
+        vibrate([20, 30, 20, 30]);
+      }
+    };
+
+    // =========================================================================
+    // 3. GAME & WATCH OCTOPUS (OC-22) STATE & RULES ENGINE
+    // =========================================================================
+    const TENTACLE_MAX = [4, 4, 5, 4]; // Segments per hunting tentacle 1..4
+    const HIGH_KEYS = { A: 'oc22_high_a', B: 'oc22_high_b' };
+
+    const state = {
+      running: false,
+      gameOver: false,
+      showingHigh: false,
+      mode: 'A',           // 'A' or 'B'
+      score: 0,
+      misses: 0,
+      cleared200: false,
+      cleared500: false,
+
+      diverPos: 0,         // 0=Boat, 1=Ladder, 2=Left Seabed, 3=Center Seabed, 4=Chest
+      hasGold: false,      // Must have gold to climb Pos 1 -> Pos 0 onto boat
+      grabAnimTicks: 0,    // Visual timer for plunging hand into treasure chest
+      boatBagFlash: 0,     // Brief flash of loot bag on boat deck when banking +3
+
+      // Each tentacle tracks length (0..max) and direction (+1 extending, -1 retracting)
+      tentacles: [
+        { len: 1, dir: 1, max: 4 },
+        { len: 2, dir: 1, max: 4 },
+        { len: 1, dir: 1, max: 5 },
+        { len: 0, dir: 1, max: 4 }
+      ],
+
+      // Mid-water coiled capture sequence state
+      capturing: false,
+      captureFramesLeft: 0,
+      capturePoseToggle: false,
+
+      tickCounter: 0,
+      lastTickTime: 0
+    };
+
+    function getHighScore(mode) {
+      try {
+        return parseInt(localStorage.getItem(HIGH_KEYS[mode]) || '0', 10) || 0;
+      } catch (_) {
+        return 0;
+      }
+    }
+
+    function saveHighScore(mode, val) {
+      try {
+        const prev = getHighScore(mode);
+        if (val > prev) localStorage.setItem(HIGH_KEYS[mode], String(val));
+      } catch (_) {}
+    }
+
+    // Dynamic OC-22 Tempo Curve: Speeds up as score climbs within each 100-point wave
+    function getTickIntervalMs() {
+      const base = state.mode === 'B' ? 285 : 355;
+      const waveProgress = state.score % 100;
+      const overallTier = Math.min(4, Math.floor(state.score / 100));
+      const reduction = waveProgress * 1.15 + overallTier * 22;
+      const minFloor = state.mode === 'B' ? 145 : 175;
+      return Math.max(minFloor, base - reduction);
+    }
+
+    function startNewGame(mode) {
+      ensureAudio();
+      state.mode = mode;
+      state.running = true;
+      state.gameOver = false;
+      state.showingHigh = false;
+      state.score = 0;
+      state.misses = 0;
+      state.cleared200 = false;
+      state.cleared500 = false;
+
+      state.diverPos = 0;
+      state.hasGold = false;
+      state.grabAnimTicks = 0;
+      state.boatBagFlash = 0;
+
+      state.capturing = false;
+      state.captureFramesLeft = 0;
+
+      // Initial staggered tentacle posture
+      state.tentacles = [
+        { len: 1, dir: 1, max: 4 },
+        { len: 0, dir: 1, max: 4 },
+        { len: 2, dir: 1, max: 5 },
+        { len: 1, dir: 1, max: 4 }
+      ];
+
+      state.tickCounter = 0;
+      state.lastTickTime = performance.now();
+
+      const hint = document.getElementById('startHint');
+      if (hint) hint.style.opacity = '0';
+
+      SFX.step();
+      updateLCD();
+    }
+
+    function awardPoints(pts) {
+      const prev = state.score;
+      state.score = Math.min(9999, state.score + pts);
+      saveHighScore(state.mode, state.score);
+
+      // Classic Game & Watch Miss Clear Bonuses at 200 and 500 points!
+      if (!state.cleared200 && prev < 200 && state.score >= 200) {
+        state.cleared200 = true;
+        if (state.misses > 0) {
+          state.misses = 0;
+          SFX.missClearBonus();
+        }
+      }
+      if (!state.cleared500 && prev < 500 && state.score >= 500) {
+        state.cleared500 = true;
+        if (state.misses > 0) {
+          state.misses = 0;
+          SFX.missClearBonus();
+        }
+      }
+    }
+
+    // Check if the diver's current underwater zone (1..4) is struck by a full-length tentacle
+    function checkCollision() {
+      if (state.capturing || state.gameOver || !state.running) return false;
+      const pos = state.diverPos;
+      if (pos >= 1 && pos <= 4) {
+        const t = state.tentacles[pos - 1];
+        if (t.len >= t.max) {
+          triggerCapture(pos - 1);
+          return true;
+        }
+      }
+      return false;
+    }
+
+    function triggerCapture(strikingTentacleIdx) {
+      state.capturing = true;
+      state.captureFramesLeft = 7;
+      state.capturePoseToggle = false;
+      state.grabAnimTicks = 0;
+
+      // Retract the striking tentacle slightly while the coiled mid-water capture plays
+      state.tentacles[strikingTentacleIdx].len = Math.max(1, state.tentacles[strikingTentacleIdx].max - 2);
+      state.tentacles[strikingTentacleIdx].dir = -1;
+
+      SFX.missAlarm();
+      updateLCD();
+    }
+
+    // Player Input: LEFT Button
+    function handleMoveLeft() {
+      ensureAudio();
+      if (!state.running || state.gameOver) return;
+      if (state.capturing) return;
+
+      state.showingHigh = false;
+
+      if (state.diverPos > 1) {
+        // Move left across seabed / water (4->3->2->1)
+        state.diverPos--;
+        state.grabAnimTicks = 0;
+        SFX.step();
+        checkCollision();
+        updateLCD();
+      } else if (state.diverPos === 1) {
+        // Climbing ladder onto boat (1->0) is ONLY permitted when carrying gold!
+        if (state.hasGold) {
+          state.diverPos = 0;
+          state.hasGold = false;
+          state.boatBagFlash = 2;
+          awardPoints(3);
+          SFX.boatBonus();
+          updateLCD();
+        } else {
+          SFX.blocked();
+        }
+      }
+    }
+
+    // Player Input: RIGHT Button
+    function handleMoveRight() {
+      ensureAudio();
+      if (!state.running || state.gameOver) {
+        startNewGame(state.mode);
+        return;
+      }
+      if (state.capturing) return;
+
+      state.showingHigh = false;
+
+      if (state.diverPos < 4) {
+        // Advance deeper toward the treasure chest (0->1->2->3->4)
+        state.diverPos++;
+        SFX.step();
+        checkCollision();
+        updateLCD();
+      } else if (state.diverPos === 4) {
+        // At Pos 4: Plunge gloved hand into chest to grab gold (+1 point per grab!)
+        if (!checkCollision()) {
+          state.hasGold = true;
+          state.grabAnimTicks = 2;
+          awardPoints(1);
+          SFX.grabGold();
+          updateLCD();
+        }
+      }
+    }
+
+    // Advance one tentacle by 1 step along its extend/retract cycle
+    function stepSingleTentacle(idx) {
+      const t = state.tentacles[idx];
+      if (t.dir === 1) {
+        if (t.len < t.max) {
+          t.len++;
+        } else {
+          // Reached lethal tip; retract on next beat (or brief hold feint in Game B)
+          if (state.mode === 'B' && Math.random() < 0.24) {
+            // Brief deadly hold at full extension in Game B
+          } else {
+            t.dir = -1;
+            t.len--;
+          }
+        }
+      } else {
+        if (t.len > 0) {
+          t.len--;
+          // Occasional sudden mid-retract reversal feint (classic OC-22 trickiness!)
+          const feintChance = state.mode === 'B' ? 0.26 : 0.12;
+          if (t.len >= 1 && t.len <= t.max - 2 && Math.random() < feintChance) {
+            t.dir = 1;
+          }
+        } else {
+          t.dir = 1;
+          t.len = 1;
+        }
+      }
+    }
+
+    // Main Rhythmic LCD Clock Tick
+    function advanceGameTick() {
+      if (!state.running || state.gameOver) return;
+
+      // Handle Mid-Water Coiled Thrashing Capture Sequence
+      if (state.capturing) {
+        state.captureFramesLeft--;
+        state.capturePoseToggle = !state.capturePoseToggle;
+
+        if (state.captureFramesLeft > 0) {
+          SFX.missAlarm();
+          updateLCD();
+        } else {
+          // Capture finished: record Miss & respawn diver on boat (or Game Over at 3 misses)
+          state.capturing = false;
+          state.misses++;
+          state.hasGold = false;
+          state.diverPos = 0;
+
+          if (state.misses >= 3) {
+            state.gameOver = true;
+            state.running = false;
+            saveHighScore(state.mode, state.score);
+          }
+          updateLCD();
+        }
+        return;
+      }
+
+      state.tickCounter++;
+      if (state.grabAnimTicks > 0) state.grabAnimTicks--;
+      if (state.boatBagFlash > 0) state.boatBagFlash--;
+
+      // Authentic OC-22 Sequenced Tentacle Cadence:
+      // Game A updates 1-2 tentacles per rhythmic beat; Game B updates 2 tentacles with higher aggression
+      const primaryIdx = state.tickCounter % 4;
+      stepSingleTentacle(primaryIdx);
+
+      if (state.mode === 'B' || state.tickCounter % 2 === 0) {
+        let secondaryIdx = (primaryIdx + 2) % 4;
+        // Bias pressure slightly toward chest tentacle (#4) when diver camps at Pos 4
+        if (state.diverPos === 4 && Math.random() < 0.45) {
+          secondaryIdx = 3;
+        }
+        if (secondaryIdx !== primaryIdx) {
+          stepSingleTentacle(secondaryIdx);
+        }
+      }
+
+      SFX.tick(state.tickCounter);
+      checkCollision();
+      updateLCD();
+    }
+
+    // Attract / Demo Idle Animation Before First Game Starts
+    let attractTick = 0;
+    function advanceAttractTick() {
+      attractTick++;
+      const idx = attractTick % 4;
+      const t = state.tentacles[idx];
+      if (t.dir === 1) {
+        if (t.len < t.max) t.len++;
+        else { t.dir = -1; t.len--; }
+      } else {
+        if (t.len > 0) t.len--;
+        else { t.dir = 1; t.len = 1; }
+      }
+      updateLCD();
+    }
+
+    // =========================================================================
+    // 4. DOM LCD SEGMENT SYNCHRONIZER
+    // =========================================================================
+    const el = (id) => document.getElementById(id);
+    const setSeg = (id, active) => {
+      const node = el(id);
+      if (node) node.classList.toggle('on', Boolean(active));
+    };
+
+    function updateLCD() {
+      // Score or High Score Readout
+      const displayVal = state.showingHigh ? getHighScore(state.mode) : state.score;
+      renderNumberToLCD(displayVal);
+
+      // Mode & Sound Indicators
+      setSeg('lblGameA', state.mode === 'A');
+      setSeg('lblGameB', state.mode === 'B');
+      setSeg('segSound', soundEnabled);
+
+      // Miss Label & 3 Mini Crosshair-Diver Miss Icons
+      setSeg('lblMiss', state.misses > 0);
+      setSeg('missIcon1', state.misses >= 1);
+      setSeg('missIcon2', state.misses >= 2);
+      setSeg('missIcon3', state.misses >= 3);
+
+      // Reserve Crew Divers Waiting in Wooden Boat (Reflects Remaining Lives)
+      const remainingReserves = state.gameOver ? 0 : Math.max(0, 2 - state.misses);
+      setSeg('crewDiver1', remainingReserves >= 2);
+      setSeg('crewDiver2', remainingReserves >= 1);
+
+      // 4 Segmented Hunting Tentacles
+      for (let tIdx = 0; tIdx < 4; tIdx++) {
+        const t = state.tentacles[tIdx];
+        for (let s = 1; s <= TENTACLE_MAX[tIdx]; s++) {
+          setSeg(`t${tIdx + 1}_s${s}`, s <= t.len);
+        }
+      }
+
+      // Mid-Water Coiled Thrashing Capture Animation
+      setSeg('capCoilCore', state.capturing);
+      setSeg('capLimbsA', state.capturing && !state.capturePoseToggle);
+      setSeg('capLimbsB', state.capturing && state.capturePoseToggle);
+
+      // Active Diver Positions (Hidden while wrapped in capture coil or before game starts)
+      const showActiveDiver = (state.running || state.gameOver) && !state.capturing && !state.gameOver;
+
+      setSeg('diverPos0', showActiveDiver && state.diverPos === 0);
+      setSeg('bagPos0', showActiveDiver && state.diverPos === 0 && state.boatBagFlash > 0);
+
+      for (let p = 1; p <= 3; p++) {
+        const here = showActiveDiver && state.diverPos === p;
+        setSeg(`bodyPos${p}`, here);
+        setSeg(`bagPos${p}`, here && state.hasGold);
+      }
+
+      // Pos 4 at Treasure Chest (Includes Idle Arm vs Plunging Grab Arm)
+      const atChest = showActiveDiver && state.diverPos === 4;
+      const grabbing = atChest && state.grabAnimTicks > 0;
+      setSeg('bodyPos4', atChest);
+      setSeg('armIdlePos4', atChest && !grabbing);
+      setSeg('armGrabPos4', grabbing);
+      setSeg('bagPos4', atChest && state.hasGold);
+
+      // Game Over Stamp
+      setSeg('lblGameOver', state.gameOver);
+    }
+
+    // =========================================================================
+    // 5. ANIMATION LOOP & RESPONSIVE MULTI-TOUCH / KEYBOARD CONTROLS
+    // =========================================================================
+    function mainLoop(now) {
+      if (state.running && !state.gameOver) {
+        const interval = state.capturing ? 230 : getTickIntervalMs();
+        if (now - state.lastTickTime >= interval) {
+          state.lastTickTime = now;
+          advanceGameTick();
+        }
+      } else if (!state.running && !state.gameOver) {
+        // Gentle idle LCD demo movement on boot
+        if (now - state.lastTickTime >= 420) {
+          state.lastTickTime = now;
+          advanceAttractTick();
+        }
+      }
+      requestAnimationFrame(mainLoop);
+    }
+
+    function bindFastButton(ids, handler) {
+      ids.forEach((id) => {
+        const btn = el(id);
+        if (!btn) return;
+        btn.addEventListener('pointerdown', (e) => {
+          e.preventDefault();
+          btn.classList.add('pressed');
+          handler();
+        });
+        const clearPress = () => btn.classList.remove('pressed');
+        btn.addEventListener('pointerup', clearPress);
+        btn.addEventListener('pointercancel', clearPress);
+        btn.addEventListener('pointerleave', clearPress);
+      });
+    }
+
+    bindFastButton(['btnLeftPort', 'btnLeftLand'], handleMoveLeft);
+    bindFastButton(['btnRightPort', 'btnRightLand'], handleMoveRight);
+
+    bindFastButton(['btnGameAPort', 'btnGameALand'], () => startNewGame('A'));
+    bindFastButton(['btnGameBPort', 'btnGameBLand'], () => startNewGame('B'));
+
+    bindFastButton(['btnSoundPort', 'btnSoundLand'], () => {
+      soundEnabled = !soundEnabled;
+      if (soundEnabled) SFX.step();
+      updateLCD();
+    });
+
+    bindFastButton(['btnBestPort', 'btnBestLand'], () => {
+      state.showingHigh = !state.showingHigh;
+      SFX.step();
+      updateLCD();
+      if (state.showingHigh) {
+        setTimeout(() => {
+          state.showingHigh = false;
+          updateLCD();
+        }, 1800);
+      }
+    });
+
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen?.().catch(() => {});
+      } else {
+        document.exitFullscreen?.().catch(() => {});
+      }
+    }
+    bindFastButton(['btnFullPort', 'btnFullLand'], toggleFullscreen);
+
+    // Keyboard Support (ArrowLeft / A, ArrowRight / D / Space, 1/2 for Game A/B, M for Mute)
+    window.addEventListener('keydown', (e) => {
+      if (e.repeat) return;
+      if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') {
+        e.preventDefault();
+        el('btnLeftPort')?.classList.add('pressed');
+        el('btnLeftLand')?.classList.add('pressed');
+        handleMoveLeft();
+      } else if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D' || e.key === ' ') {
+        e.preventDefault();
+        el('btnRightPort')?.classList.add('pressed');
+        el('btnRightLand')?.classList.add('pressed');
+        handleMoveRight();
+      } else if (e.key === '1') {
+        startNewGame('A');
+      } else if (e.key === '2') {
+        startNewGame('B');
+      } else if (e.key === 'm' || e.key === 'M') {
+        soundEnabled = !soundEnabled;
+        updateLCD();
+      }
+    });
+
+    window.addEventListener('keyup', (e) => {
+      if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') {
+        el('btnLeftPort')?.classList.remove('pressed');
+        el('btnLeftLand')?.classList.remove('pressed');
+      } else if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D' || e.key === ' ') {
+        el('btnRightPort')?.classList.remove('pressed');
+        el('btnRightLand')?.classList.remove('pressed');
+      }
+    });
+
+    window.onload = function () {
+      state.lastTickTime = performance.now();
+      updateLCD();
+      requestAnimationFrame(mainLoop);
+    };
+  </script>
+</body>
+</html>
